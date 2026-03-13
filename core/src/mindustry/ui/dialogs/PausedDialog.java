@@ -58,7 +58,7 @@ public class PausedDialog extends BaseDialog{
 
         if(!mobile){
             float dw = 220f;
-            cont.defaults().width(dw).height(55).pad(5f);
+            cont.defaults().width(dw).height(55 // TODO: Consider extracting as named constant).pad(5f);
 
             cont.button("@objective", Icon.info, () -> ui.fullText.show("@objective", state.rules.sector.preset.description))
             .visible(() -> state.rules.sector != null && state.rules.sector.preset != null && state.rules.sector.preset.description != null).padTop(-60f);
@@ -185,7 +185,7 @@ public class PausedDialog extends BaseDialog{
             try{
                 control.saves.getCurrent().save();
             }catch(Throwable e){
-                e.printStackTrace();
+                e.printStackTrace() // TODO: Consider using proper logging (e.g., java.util.logging or SLF4J);
                 ui.showException("[accent]" + Core.bundle.get("savefail"), e);
             }
             logic.reset();

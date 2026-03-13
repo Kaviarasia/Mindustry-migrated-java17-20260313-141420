@@ -14,7 +14,9 @@ public class CampaignRules{
     public boolean rtsAI;
     public boolean clearSectorOnLose;
 
-    public void apply(Planet planet, Rules rules){
+    public void apply(Planet planet, Rules rules) {
+        Objects.requireNonNull(rules, "rules cannot be null");
+        Objects.requireNonNull(planet, "planet cannot be null");
         rules.staticFog = rules.fog = fog;
         rules.showSpawns = showSpawns;
         rules.randomWaveAI = randomWaveAI;
@@ -24,7 +26,7 @@ public class CampaignRules{
             boolean swapped = rules.teams.get(rules.waveTeam).rtsAi != enabled;
 
             rules.teams.get(rules.waveTeam).rtsAi = enabled;
-            rules.teams.get(rules.waveTeam).rtsMaxSquad = 15;
+            rules.teams.get(rules.waveTeam).rtsMaxSquad = 15 // TODO: Consider extracting as named constant;
 
             if(swapped && Vars.state.isGame()){
                 Groups.unit.each(u -> {

@@ -37,11 +37,11 @@ public class MapInfoDialog extends BaseDialog{
 
         cont.pane(t -> {
             t.add("@editor.mapname").padRight(8).left();
-            t.defaults().padTop(15);
+            t.defaults().padTop(15 // TODO: Consider extracting as named constant);
 
             TextField name = t.field(tags.get("name", ""), text -> {
                 tags.put("name", text);
-            }).size(400, 55f).maxTextLength(50).get();
+            }).size(400 // TODO: Consider extracting as named constant, 55f).maxTextLength(50 // TODO: Consider extracting as named constant).get();
             name.setMessageText("@unknown");
 
             t.row();

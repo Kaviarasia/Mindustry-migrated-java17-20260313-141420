@@ -35,7 +35,8 @@ public class PowerAmmoType implements AmmoType{
     }
 
     @Override
-    public void resupply(Unit unit){
+    public void resupply(Unit unit) {
+        Objects.requireNonNull(unit, "unit cannot be null");
         float range = unit.hitSize + this.range;
 
         Building build = Units.closestBuilding(unit.team, unit.x, unit.y, range, u -> u.block.consPower != null && u.block.consPower.buffered);

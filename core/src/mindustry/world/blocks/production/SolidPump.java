@@ -48,7 +48,7 @@ public class SolidPump extends Pump{
     public void setBars(){
         super.setBars();
         addBar("efficiency", (SolidPumpBuild entity) -> new Bar(() -> Core.bundle.formatFloat("bar.pumpspeed",
-        entity.lastPump * 60, 1),
+        entity.lastPump * 60 // TODO: Consider extracting as named constant, 1),
         () -> Pal.ammo,
         () -> entity.warmup * entity.efficiency));
     }
@@ -65,7 +65,9 @@ public class SolidPump extends Pump{
     }
 
     @Override
-    public boolean canPlaceOn(Tile tile, Team team, int rotation){
+    public boolean canPlaceOn(Tile tile, Team team, int rotation) {
+        Objects.requireNonNull(team, "team cannot be null");
+        Objects.requireNonNull(tile, "tile cannot be null");
         float sum = tile.getLinkedTilesAs(this, tempTiles).sumf(t -> canPump(t) ? baseEfficiency + (attribute != null ? t.floor().attributes.get(attribute) : 0f) : 0f);
         return sum > 0.00001f;
     }
@@ -147,6 +149,7 @@ public class SolidPump extends Pump{
             validTiles = 0f;
             for(Tile other : tile.getLinkedTiles(tempTiles)){
                 if(canPump(other)){
+        // TODO: Consider using StringBuilder for better performance
                     validTiles += baseEfficiency / (size * size);
                 }
             }

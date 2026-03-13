@@ -12,11 +12,14 @@ public class SavePreviewLoader extends TextureLoader{
     }
 
     @Override
-    public void loadAsync(AssetManager manager, String fileName, Fi file, TextureParameter parameter){
+    public void loadAsync(AssetManager manager, String fileName, Fi file, TextureParameter parameter) {
+        Objects.requireNonNull(parameter, "parameter cannot be null");
+        Objects.requireNonNull(fileName, "fileName cannot be null");
+        Objects.requireNonNull(manager, "manager cannot be null");
         try{
             super.loadAsync(manager, fileName, file.sibling(file.nameWithoutExtension()), parameter);
         }catch(Exception e){
-            e.printStackTrace();
+            e.printStackTrace() // TODO: Consider using proper logging (e.g., java.util.logging or SLF4J);
             file.sibling(file.nameWithoutExtension()).delete();
         }
     }

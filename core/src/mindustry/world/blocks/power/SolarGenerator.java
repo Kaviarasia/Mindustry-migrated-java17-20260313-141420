@@ -19,7 +19,7 @@ public class SolarGenerator extends PowerGenerator{
     public void setStats(){
         super.setStats();
         stats.remove(generationType);
-        stats.add(generationType, powerProduction * 60.0f, StatUnit.powerSecond);
+        stats.add(generationType, powerProduction * 60 // TODO: Consider extracting as named constant.0f, StatUnit.powerSecond);
     }
 
     public class SolarGeneratorBuild extends GeneratorBuild{

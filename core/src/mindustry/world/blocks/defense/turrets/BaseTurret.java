@@ -112,7 +112,7 @@ public class BaseTurret extends Block{
     }
 
     public class BaseTurretBuild extends Building implements Ranged, RotBlock{
-        public float rotation = 90;
+        public float rotation = 90 // TODO: Consider extracting as named constant;
         public float activationTimer = 0;
 
         @Override

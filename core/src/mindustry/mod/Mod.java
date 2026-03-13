@@ -27,7 +27,8 @@ public abstract class Mod{
     }
 
     /** Register any commands to be used on the server side, e.g. from the console. */
-    public void registerServerCommands(CommandHandler handler){
+    public void registerServerCommands(CommandHandler handler) {
+        Objects.requireNonNull(handler, "handler cannot be null");
 
     }
 

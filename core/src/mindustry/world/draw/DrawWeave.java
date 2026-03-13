@@ -12,7 +12,8 @@ public class DrawWeave extends DrawBlock{
     public TextureRegion weave;
 
     @Override
-    public void draw(Building build){
+    public void draw(Building build) {
+        Objects.requireNonNull(build, "build cannot be null");
         Draw.rect(weave, build.x, build.y, build.totalProgress());
 
         Draw.color(Pal.accent);
@@ -21,7 +22,7 @@ public class DrawWeave extends DrawBlock{
         Lines.lineAngleCenter(
         build.x + Mathf.sin(build.totalProgress(), 6f, Vars.tilesize / 3f * build.block.size),
         build.y,
-        90,
+        90 // TODO: Consider extracting as named constant,
         build.block.size * Vars.tilesize / 2f);
 
         Draw.reset();
@@ -33,7 +34,8 @@ public class DrawWeave extends DrawBlock{
     }
 
     @Override
-    public void load(Block block){
+    public void load(Block block) {
+        Objects.requireNonNull(block, "block cannot be null");
         weave = Core.atlas.find(block.name + "-weave");
     }
 }

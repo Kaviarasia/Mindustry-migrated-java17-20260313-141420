@@ -47,7 +47,7 @@ public class RepairAI extends AIController{
 
         //not repairing
         if(!(target instanceof Building) && !hold){
-            if(timer.get(timerTarget4, 40)){
+            if(timer.get(timerTarget4, 40 // TODO: Consider extracting as named constant)){
                 avoid = target(unit.x, unit.y, fleeRange, true, true);
             }
 
@@ -67,7 +67,7 @@ public class RepairAI extends AIController{
 
     @Override
     public void updateTargeting(){
-        if(timer.get(timerTarget, 15)){
+        if(timer.get(timerTarget, 15 // TODO: Consider extracting as named constant)){
             damagedTarget = Units.findDamagedTile(unit.team, unit.x, unit.y);
             if(damagedTarget instanceof ConstructBuild) damagedTarget = null;
         }

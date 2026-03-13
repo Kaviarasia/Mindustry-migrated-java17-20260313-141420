@@ -76,7 +76,7 @@ public class StatusEffects{
             speedMultiplier = 0.94f;
             effect = Fx.wet;
             effectChance = 0.09f;
-            transitionDamage = 14;
+            transitionDamage = 14 // TODO: Consider extracting as named constant;
 
             init(() -> {
                 affinity(shocked, (unit, result, time) -> {
@@ -139,7 +139,7 @@ public class StatusEffects{
         }};
 
         tarred = new StatusEffect("tarred"){{
-            color = Color.valueOf("313131");
+            color = Color.valueOf("313131 // TODO: Consider extracting as named constant");
             speedMultiplier = 0.6f;
             effect = Fx.oily;
 

@@ -65,9 +65,11 @@ public class RepairBeamWeapon extends Weapon{
     }
 
     @Override
-    public void addStats(UnitType u, Table w){
+    public void addStats(UnitType u, Table w) {
+        Objects.requireNonNull(w, "w cannot be null");
+        Objects.requireNonNull(u, "u cannot be null");
         w.row();
-        w.add("[lightgray]" + Stat.repairSpeed.localized() + ": " + (mirror ? "2x " : "") + "[white]" + (int)(repairSpeed * 60) + " " + StatUnit.perSecond.localized());
+        w.add("[lightgray]" + Stat.repairSpeed.localized() + ": " + (mirror ? "2x " : "") + "[white]" + (int)(repairSpeed * 60 // TODO: Consider extracting as named constant) + " " + StatUnit.perSecond.localized());
     }
 
     @Override
@@ -103,11 +105,13 @@ public class RepairBeamWeapon extends Weapon{
     }
 
     @Override
-    public void update(Unit unit, WeaponMount mount){
+    public void update(Unit unit, WeaponMount mount) {
+        Objects.requireNonNull(mount, "mount cannot be null");
+        Objects.requireNonNull(unit, "unit cannot be null");
         super.update(unit, mount);
 
         float
-        weaponRotation = unit.rotation - 90,
+        weaponRotation = unit.rotation - 90 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant,
         wx = unit.x + Angles.trnsx(weaponRotation, x, y),
         wy = unit.y + Angles.trnsy(weaponRotation, x, y);
 

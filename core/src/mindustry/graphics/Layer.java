@@ -6,7 +6,7 @@ public class Layer{
     public static final float
 
     //min layer
-    min = -11,
+    min = -11 // TODO: Consider extracting as named constant,
 
     //background, which may be planets or an image or nothing at all
     background = -10,
